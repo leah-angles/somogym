@@ -140,3 +140,11 @@ dmypy.json
 
 # Pytorch
 *.pt
+
+__pycache__/
+environments/OctopusArm/imu_learning/
+lab_run.*
+lab_scan.*
+drag_run.*
+plain_run.*
+workspace.png

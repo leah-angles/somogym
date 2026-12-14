@@ -1,0 +1,73 @@
+action_time: 0.01
+bullet_time_step: 0.002
+env_id: OctopusArm-v0
+max_torque_rate: 20
+observation_flags:
+  target_pos:
+  imu_angles: 4
+  imu_gyro: 4
+  est_tip_pos:
+  est_tip_target_dist_vector:
+  applied_input_torques:
+reward_flags:
+  tip_target_dist: -10
+  bonus_at_0.5: 150
+  bonus_at_1: 100
+  bonus_at_2: 50
+torque_multiplier: 50
+target_start_pos: [0, 2.0, 5.0]
+target_start_or: [0.0, 0.0, 0.0]
+# Must be a key in env_utils/target_start_funcs.py (the reachable-tip sampler).
+# The old value target_start_func_0 samples many unreachable targets for this arm.
+target_start_func: target_start_reachable
+gravity_factor: 0.25
+
+imu_mode: minimu9          # or: legacy
+imu_link_indices: [0, 4, 9, 13]
+imu_noise_scale: 1.0       # 0 = ideal sensors, 1 = MinIMU-9 datasheet-ish
+imu_cal_s: 1.0             # seconds held still at power-on
+imu_kp_a: 0.1              # fusion gain, accel (gravity) correction
+imu_kp_m: 0.05             # fusion gain, magnetometer correction
+imu_ki: 0.0
+imu_gravity: 2.4525        # MUST equal the gravity SomoEnv sets (9.81/4 here?)
+imu_tip_lever: 0.25        # IMU on last link -> tip, along link z (sim units)
+
+# Grasp (distances in sim units; arm length is about 7.9)
+grasp_threshold: 0.5        # trigger when ESTIMATED tip-target distance < this
+grasp_success_radius: 1.0   # a grasp counts when the TRUE distance <= this
+grasp_curl_action: 1.0      # tip command magnitude once grasp latches
+grasp_confirm_steps: 3      # ...for this many steps in a row
+grasp_max_speed: 0.0        # units/s; >0 = only trigger once the ESTIMATED tip has slowed down (try 0.2)
+grasp_speed_window: 30      # steps over which that speed is measured
+grasp_capture_radius: 0.7   # arm BODY within this of the ball counts as captured
+grasp_hold_steps: 20        # steps to keep curling, then end the episode (0 = never)
+grasp_success_bonus: 300.0
+false_grasp_penalty: 50.0
+
+# Thermal actuator model: OFF unless you run `python reach_ball.py --thermal`
+# (or add `actuator_model: thermal` here). All values are PLACEHOLDERS except
+# k_heat (anchored to the 4-sensor guide's 3-6 K at 0.2 A) and the current
+# guideline. Fit the rest from measurements; see actuator_model.py.
+actuator_params:
+  k_heat: 112.5      # K per A^2
+  tau_heat: 5.0      # s
+  tau_cool: 10.0     # s
+  dT_full: 5.0       # K, rise at full contraction
+  hyst_width: 0.10   # heating vs cooling gap, fraction of dT_full
+  tau_max: 50.0      # sim torque units at full contraction
+  I_limit: 0.17      # A
+  I_hold: 0.15       # A
+  t_limit: 30.0      # s
+grasp_current: 0.17  # A on the curling tip channel once the grasp latches
+
+# ---- Optional realism, all OFF by default. Most can also be switched on from the
+# command line (see reach_ball.py). All numbers are PLACEHOLDERS until measured,
+# except the drag ratio, which comes from your notes on the paper.
+water_drag: false     # --drag turns it on
+drag_k: 0.01          # overall drag scale; tune with --ringdown
+drag_cn: 1.1085       # drag across a link
+drag_ct: 0.0360       # drag along a link
+imu_bias_std: 0.0     # rad, constant error per IMU, redrawn each run
+imu_drift_std: 0.0    # rad per sqrt(s), IMU random walk
+target_obs_bias_std: 0.0   # camera error on the ball, constant per run (sim units)
+target_obs_noise_std: 0.0  # camera noise on the ball, per step (sim units)

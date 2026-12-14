@@ -1,0 +1,834 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="continuum_manipulator">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.5" rpy="0 0 0" />
+      <geometry>
+        <box size="1.6 2.2 1.0" />
+      </geometry>
+      <material name="basepurple">
+        <color rgba="0.62 0.4 0.9 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.5" rpy="0 0 0" />
+      <geometry>
+        <box size="1.6 2.2 1.0" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <link name="act0Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.4 1.4 0.25" />
+      </geometry>
+      <material name="vertebra0">
+        <color rgba="0.62 0.4 0.9 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.4 1.4 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="base_link_to_act0Seg0" type="fixed">
+    <parent link="base_link" />
+    <child link="act0Seg0" />
+    <origin xyz="0 0 1.0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+  </joint>
+  <link name="act0Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.4 1.4 0.25" />
+      </geometry>
+      <material name="vertebra0">
+        <color rgba="0.62 0.4 0.9 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.4 1.4 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act0Seg0_to_act0Seg1_ax0" type="revolute">
+    <parent link="act0Seg0" />
+    <child link="act0Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act1Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.3385 1.3385 0.25" />
+      </geometry>
+      <material name="vertebra1">
+        <color rgba="0.602 0.386 0.881 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.3385 1.3385 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act0Seg1_to_act1Seg0_ax0" type="fixed">
+    <parent link="act0Seg1" />
+    <child link="act1Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act1Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.3385 1.3385 0.25" />
+      </geometry>
+      <material name="vertebra1">
+        <color rgba="0.602 0.386 0.881 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.3385 1.3385 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act1Seg0_to_act1Seg1_ax0" type="revolute">
+    <parent link="act1Seg0" />
+    <child link="act1Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act2Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.2769 1.2769 0.25" />
+      </geometry>
+      <material name="vertebra2">
+        <color rgba="0.583 0.372 0.862 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.2769 1.2769 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act1Seg1_to_act2Seg0_ax0" type="fixed">
+    <parent link="act1Seg1" />
+    <child link="act2Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act2Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.2769 1.2769 0.25" />
+      </geometry>
+      <material name="vertebra2">
+        <color rgba="0.583 0.372 0.862 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.2769 1.2769 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act2Seg0_to_act2Seg1_ax0" type="revolute">
+    <parent link="act2Seg0" />
+    <child link="act2Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act3Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.2154 1.2154 0.25" />
+      </geometry>
+      <material name="vertebra3">
+        <color rgba="0.565 0.358 0.842 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.2154 1.2154 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act2Seg1_to_act3Seg0_ax0" type="fixed">
+    <parent link="act2Seg1" />
+    <child link="act3Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act3Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.2154 1.2154 0.25" />
+      </geometry>
+      <material name="vertebra3">
+        <color rgba="0.565 0.358 0.842 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.2154 1.2154 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act3Seg0_to_act3Seg1_ax0" type="revolute">
+    <parent link="act3Seg0" />
+    <child link="act3Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act4Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.1538 1.1538 0.25" />
+      </geometry>
+      <material name="vertebra4">
+        <color rgba="0.546 0.345 0.823 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.1538 1.1538 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act3Seg1_to_act4Seg0_ax0" type="fixed">
+    <parent link="act3Seg1" />
+    <child link="act4Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act4Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.1538 1.1538 0.25" />
+      </geometry>
+      <material name="vertebra4">
+        <color rgba="0.546 0.345 0.823 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.1538 1.1538 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act4Seg0_to_act4Seg1_ax0" type="revolute">
+    <parent link="act4Seg0" />
+    <child link="act4Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act5Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.0923 1.0923 0.25" />
+      </geometry>
+      <material name="vertebra5">
+        <color rgba="0.528 0.331 0.804 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.0923 1.0923 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act4Seg1_to_act5Seg0_ax0" type="fixed">
+    <parent link="act4Seg1" />
+    <child link="act5Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act5Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.0923 1.0923 0.25" />
+      </geometry>
+      <material name="vertebra5">
+        <color rgba="0.528 0.331 0.804 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.0923 1.0923 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act5Seg0_to_act5Seg1_ax0" type="revolute">
+    <parent link="act5Seg0" />
+    <child link="act5Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act6Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.0308 1.0308 0.25" />
+      </geometry>
+      <material name="vertebra6">
+        <color rgba="0.509 0.317 0.785 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.0308 1.0308 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act5Seg1_to_act6Seg0_ax0" type="fixed">
+    <parent link="act5Seg1" />
+    <child link="act6Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act6Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.0308 1.0308 0.25" />
+      </geometry>
+      <material name="vertebra6">
+        <color rgba="0.509 0.317 0.785 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="1.0308 1.0308 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act6Seg0_to_act6Seg1_ax0" type="revolute">
+    <parent link="act6Seg0" />
+    <child link="act6Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act7Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9692 0.9692 0.25" />
+      </geometry>
+      <material name="vertebra7">
+        <color rgba="0.491 0.303 0.765 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9692 0.9692 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act6Seg1_to_act7Seg0_ax0" type="fixed">
+    <parent link="act6Seg1" />
+    <child link="act7Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act7Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9692 0.9692 0.25" />
+      </geometry>
+      <material name="vertebra7">
+        <color rgba="0.491 0.303 0.765 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9692 0.9692 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act7Seg0_to_act7Seg1_ax0" type="revolute">
+    <parent link="act7Seg0" />
+    <child link="act7Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act8Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9077 0.9077 0.25" />
+      </geometry>
+      <material name="vertebra8">
+        <color rgba="0.472 0.289 0.746 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9077 0.9077 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act7Seg1_to_act8Seg0_ax0" type="fixed">
+    <parent link="act7Seg1" />
+    <child link="act8Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act8Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9077 0.9077 0.25" />
+      </geometry>
+      <material name="vertebra8">
+        <color rgba="0.472 0.289 0.746 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.9077 0.9077 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act8Seg0_to_act8Seg1_ax0" type="revolute">
+    <parent link="act8Seg0" />
+    <child link="act8Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act9Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.8462 0.8462 0.25" />
+      </geometry>
+      <material name="vertebra9">
+        <color rgba="0.454 0.275 0.727 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.8462 0.8462 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act8Seg1_to_act9Seg0_ax0" type="fixed">
+    <parent link="act8Seg1" />
+    <child link="act9Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act9Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.8462 0.8462 0.25" />
+      </geometry>
+      <material name="vertebra9">
+        <color rgba="0.454 0.275 0.727 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.8462 0.8462 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act9Seg0_to_act9Seg1_ax0" type="revolute">
+    <parent link="act9Seg0" />
+    <child link="act9Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act10Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7846 0.7846 0.25" />
+      </geometry>
+      <material name="vertebra10">
+        <color rgba="0.435 0.262 0.708 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7846 0.7846 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act9Seg1_to_act10Seg0_ax0" type="fixed">
+    <parent link="act9Seg1" />
+    <child link="act10Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act10Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7846 0.7846 0.25" />
+      </geometry>
+      <material name="vertebra10">
+        <color rgba="0.435 0.262 0.708 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7846 0.7846 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act10Seg0_to_act10Seg1_ax0" type="revolute">
+    <parent link="act10Seg0" />
+    <child link="act10Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act11Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7231 0.7231 0.25" />
+      </geometry>
+      <material name="vertebra11">
+        <color rgba="0.417 0.248 0.688 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7231 0.7231 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act10Seg1_to_act11Seg0_ax0" type="fixed">
+    <parent link="act10Seg1" />
+    <child link="act11Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act11Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7231 0.7231 0.25" />
+      </geometry>
+      <material name="vertebra11">
+        <color rgba="0.417 0.248 0.688 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7231 0.7231 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act11Seg0_to_act11Seg1_ax0" type="revolute">
+    <parent link="act11Seg0" />
+    <child link="act11Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act12Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.6615 0.6615 0.25" />
+      </geometry>
+      <material name="vertebra12">
+        <color rgba="0.398 0.234 0.669 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.6615 0.6615 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act11Seg1_to_act12Seg0_ax0" type="fixed">
+    <parent link="act11Seg1" />
+    <child link="act12Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act12Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.6615 0.6615 0.25" />
+      </geometry>
+      <material name="vertebra12">
+        <color rgba="0.398 0.234 0.669 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.6615 0.6615 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act12Seg0_to_act12Seg1_ax0" type="revolute">
+    <parent link="act12Seg0" />
+    <child link="act12Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act13Seg0">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.6 0.6 0.25" />
+      </geometry>
+      <material name="vertebra13">
+        <color rgba="0.38 0.22 0.65 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.6 0.6 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act12Seg1_to_act13Seg0_ax0" type="fixed">
+    <parent link="act12Seg1" />
+    <child link="act13Seg0" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="act13Seg1">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.6 0.6 0.25" />
+      </geometry>
+      <material name="vertebra13">
+        <color rgba="0.38 0.22 0.65 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.6 0.6 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act13Seg0_to_act13Seg1_ax0" type="revolute">
+    <parent link="act13Seg0" />
+    <child link="act13Seg1" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.141592" upper="3.141592" effort="100" velocity="3" />
+  </joint>
+  <link name="tip_link">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5 0.5 0.25" />
+      </geometry>
+      <material name="tippurple">
+        <color rgba="0.38 0.22 0.65 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.5 0.5 0.25" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.00294" />
+      <inertia ixx="0.0152488" ixy="0" ixz="0" iyy="0.0152488" iyz="0" izz="0.0152488" />
+    </inertial>
+  </link>
+  <joint name="act13Seg1_to_tip_link" type="fixed">
+    <parent link="act13Seg1" />
+    <child link="tip_link" />
+    <origin xyz="0 0 0.25" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+  </joint>
+</robot>
